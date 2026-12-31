@@ -1,4 +1,3 @@
-<!-- FAQ update – static schema version, 7 Oct 2025 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -45,7 +44,7 @@
         "name": "What is an LPA?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "LPA stands for Local Planning Authority. This is usually your local council, responsible for deciding planning applications and investigating breaches. LPA Planner reflects over a decade of experience working inside LPAs, and now offers that insight and independent advice to help homeowners, agents, and businesses navigate the system with clarity."
+          "text": "LPA stands for Local Planning Authority. This is usually your local council, responsible for deciding planning applications and investigating breaches. LPA Planner reflects 14 years of experience working inside LPAs, and now offers that insight and independent advice to help homeowners, agents, and businesses navigate the system with clarity."
         }
       },
       {
@@ -91,11 +90,150 @@
     ]
   }
   </script>
-</head>
 
+  <!-- Homepage-specific styling; the shared stylesheet remains unchanged. -->
+  <style>
+    .home .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    .home .service-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 0;
+      overflow: hidden;
+      text-align: left;
+    }
+    .home .service-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .home .service-card-copy {
+      padding: 1.25rem 1.5rem;
+    }
+    .home .service-card h3 {
+      margin: 0 0 .55rem;
+    }
+    .home .service-card p {
+      margin: 0;
+      text-align: left;
+    }
+    .home #home-enquiry {
+      scroll-margin-top: 2rem;
+      background: #f2f6f6;
+    }
+    .home .home-enquiry-card {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: clamp(1rem, 3vw, 2rem);
+      text-align: left;
+    }
+    .home #HomeForm .home-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin: 1.25rem 0;
+    }
+    .home #HomeForm .home-form-field {
+      min-width: 0;
+    }
+    .home #HomeForm .home-form-full {
+      grid-column: 1 / -1;
+    }
+    .home #HomeForm .home-form-field > label,
+    .home #HomeForm legend {
+      display: block;
+      font-weight: 600;
+      margin-bottom: .4rem;
+    }
+    .home #HomeForm input[type="text"],
+    .home #HomeForm input[type="email"],
+    .home #HomeForm textarea {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
+      padding: .75rem;
+      border: 1px solid #9ca7ab;
+      border-radius: .45rem;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+    }
+    .home #HomeForm textarea {
+      resize: vertical;
+    }
+    .home #HomeForm textarea::placeholder {
+      color: var(--brand-muted, #626c72);
+      opacity: .8;
+    }
+    .home #HomeForm fieldset {
+      min-width: 0;
+      margin: 0;
+      padding: .65rem .9rem .9rem;
+      border: 1px solid #c8d1d3;
+      border-radius: .45rem;
+    }
+    .home #HomeForm .home-radio-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      margin-top: .6rem;
+    }
+    .home #HomeForm .home-radio-options label,
+    .home #HomeForm .home-disclaimer {
+      display: flex;
+      align-items: flex-start;
+      gap: .5rem;
+    }
+    .home #HomeForm input[type="radio"],
+    .home #HomeForm input[type="checkbox"] {
+      flex: 0 0 auto;
+      width: 1.1rem;
+      height: 1.1rem;
+      margin: .25rem 0 0;
+      accent-color: #2b5b68;
+    }
+    .home #HomeForm input:focus-visible,
+    .home #HomeForm textarea:focus-visible {
+      outline: 2px solid #2b5b68;
+      outline-offset: 2px;
+    }
+    .home #HomeForm .home-submit {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .home #HomeForm .home-submit .button {
+      font: inherit;
+      cursor: pointer;
+    }
+    .home .home-help {
+      margin: 1rem 0 0;
+    }
+    @media (max-width: 650px) {
+      .home .service-grid,
+      .home #HomeForm .home-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .home .service-card-copy {
+        padding: 1rem;
+      }
+    }
+  </style>
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18446904299"></script>
+  <!-- Cloudflare Turnstile for the homepage enquiry form -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18446904299"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -103,8 +241,8 @@
 
   gtag('config', 'AW-18446904299');
 </script>
-
-  <body class="home">
+</head>
+<body class="home">
   <!-- Header -->
   <header class="header">
     <div class="container">
@@ -125,6 +263,7 @@
     </div>
   </header>
 
+  <main id="main-content">
   <!-- Hero -->
   <section class="hero" style="
   background: url('/assets/img/cityscape-bg.svg') no-repeat center bottom;
@@ -139,54 +278,143 @@
       margin: 0 auto;
       text-align: center;">
       <h1>Planning Enforcement Specialist</h1>
-      <p class="muted" style="font-size:1.1rem; margin-top:0.25rem;">(13+ years working in Local Planning Authorities)</p>
+      <p class="muted" style="font-size:1.1rem; margin-top:0.25rem;">(14 years working in Local Planning Authorities)</p>
       <p>Clear, concise planning advice specialising in enforcement matters, refusals, and appeal submissions. <br>
         Formal planning advice with practical next steps for homeowners, architects and developers</p>
       <p style="margin-top:1rem;">
-        <a class="button" href="/intake.html">Send your Enquiry</a>
+        <a class="button" href="#home-enquiry">Send your Enquiry</a>
         <a class="btn-ghost" href="/services.html">View our services</a>
       </p>
     </div>
   </section>
 
-  <!-- Planning Enforcement and LPA Planner -->
-  <section class="section">
-    <div class="container" style="text-align: justify; text-justify: inter-word;">
-      <h2>Planning Enforcement and LPA Planner</h2>
-      <p>Planning enforcement deals with issues such as unauthorised building works or changes of use. The process can feel complex and intimidating, with strict deadlines, technical terminology, and sometimes conflicting advice.</p>
-      <p>With over a decade of experience working in Local Planning Authorities, LPA Planner brings that expertise directly to homeowners, interest groups, architects and developers, with years of experience:</p>
 
-      <ul>
-        <li>Drafting, serving, and defending formal planning notices.</li>
-        <li>Commanding successful planning prosecutions.</li>
-        <li>Assessing varied and complex planning applications.</li>
-        <li>Representing councils at committees and inquiries.</li>
-        <li>Advising planning officers, councillors, and legal teams on enforcement strategy.</li>
-        <li>Responding to general queries received by councils.</li>
-      </ul>
+  <!-- Professional experience and expertise -->
+  <section class="section" aria-labelledby="expertise-heading">
+    <div class="container" style="text-align:left;">
+      <h2 id="expertise-heading">Professional experience and expertise</h2>
+      <p>With 14 years of experience working within Local Planning Authorities, LPA Planner offers specialist advice on planning enforcement, development proposals and appeals.</p>
+      <p>From household extensions and changes of use to complex enforcement investigations, our advice is grounded in practical experience of how councils assess development and undertake enforcement action.</p>
+      <p>All formal advice is provided in writing, with clear fees and agreed timescales. LPA Planner is fully insured for professional planning advice services.</p>
+    </div>
+  </section>
 
-      <p>LPA Planner was created to make clear, concise planning advice, even for complex matters or enforcement investigations. Every service has a clear scope of work and fees, with defined timeframes and formal written advice, so you know what to expect and when. LPA Planner is fully insured for professional planning advice servcies.</p>
-      <p>Maybe you have received letters and don't know what to do. Perhaps you would like to object to a nearby application, get some detailed case law to support your own planning submission, or just need to understand your options. That is where we can help.</p>
+  <!-- How we can help -->
+  <section class="section" aria-labelledby="services-heading">
+    <div class="container">
+      <h2 id="services-heading">How we can help</h2>
+      <div class="service-grid">
+        <article class="card service-card">
+          <img src="/assets/img/enforcement.jpg" alt="Single-storey rear extension to a brick terraced house" width="1000" height="562" loading="lazy" decoding="async" />
+          <div class="service-card-copy">
+            <h3>Planning enforcement</h3>
+            <p>Received an enforcement notice or a letter from the council?</p>
+          </div>
+        </article>
+
+        <article class="card service-card">
+          <img src="/assets/img/appeals.jpg" alt="Residential floor plans, elevations and a site location plan" width="1000" height="562" loading="lazy" decoding="async" />
+          <div class="service-card-copy">
+            <h3>Refusals and appeals</h3>
+            <p>Understand your options following a planning refusal.</p>
+          </div>
+        </article>
+
+        <article class="card service-card">
+          <img src="/assets/img/planning-advice.jpg" alt="An English residential street with brick houses and gardens" width="1000" height="562" loading="lazy" decoding="async" />
+          <div class="service-card-copy">
+            <h3>General planning advice</h3>
+            <p>Get clarity on planning requirements and proposed developments.</p>
+          </div>
+        </article>
+
+        <article class="card service-card">
+          <img src="/assets/img/professional-support.jpg" alt="Planning professionals reviewing a residential site plan" width="1000" height="562" loading="lazy" decoding="async" />
+          <div class="service-card-copy">
+            <h3>Professional support</h3>
+            <p>Specialist enforcement expertise for architects and planning agents.</p>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
   <!-- How It Works -->
-  <section class="section" style="padding-bottom:3rem;">
-    <div class="container" style="text-align: justify; text-justify: inter-word;">
-      <h2>How It Works</h2>
+  <section class="section" style="padding-bottom:3rem;" aria-labelledby="process-heading">
+    <div class="container" style="text-align:left;">
+      <h2 id="process-heading">How It Works</h2>
       <div class="list cols-3" style="margin-top:1rem;">
         <div class="card">
           <h3>1. Enquire</h3>
-          <p>Fill out <a href="/intake.html">our form</a>, and LPA Planner (Sam) will review your situtaion.</p>
+          <p>Fill out <a href="#home-enquiry">our form</a>, and LPA Planner (Sam) will review your situation.</p>
         </div>
         <div class="card">
           <h3>2. Assess</h3>
-          <p>We agree the scope of works, and how you recieve your advice (report, letter, etc).</p>
+          <p>We agree the scope of works, fee and how you will receive your advice.</p>
         </div>
         <div class="card">
           <h3>3. Direction</h3>
-          <p>Once we recieve documents and payments, we will provdie advice as agreed.</p>
+          <p>Once we receive the requested documents and payment has cleared, we will provide advice as agreed.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Homepage enquiry form -->
+  <section id="home-enquiry" class="section" aria-labelledby="enquiry-heading">
+    <div class="container">
+      <div class="card home-enquiry-card">
+        <h2 id="enquiry-heading">Send your enquiry</h2>
+        <p>Tell us about your situation. We aim to assess your enquiry within 2 working days.</p>
+        <p class="muted">This form is for an initial assessment only. A scope of works and fee will be confirmed before any advice is provided. Fields marked * are required.</p>
+
+        <form id="HomeForm" method="POST" action="/submit">
+          <div class="home-form-grid">
+            <div class="home-form-field">
+              <label for="homeName">Your Name *</label>
+              <input id="homeName" name="name" type="text" autocomplete="name" required />
+            </div>
+
+            <div class="home-form-field">
+              <label for="homeEmail">Email Address *</label>
+              <input id="homeEmail" name="email" type="email" autocomplete="email" required />
+            </div>
+
+            <div class="home-form-field home-form-full">
+              <label for="homeSiteAddress">Site Address *</label>
+              <textarea id="homeSiteAddress" name="siteAddress" rows="2" required></textarea>
+            </div>
+
+            <fieldset class="home-form-full">
+              <legend>Urgent Review *</legend>
+              <span class="muted">Do you need our discretionary next-day response service (<a href="/terms.html" target="_blank" rel="noopener">Terms</a> and fees apply)?</span>
+              <div class="home-radio-options">
+                <label><input type="radio" name="urgentReview" value="Yes" required /> Yes</label>
+                <label><input type="radio" name="urgentReview" value="No" /> No</label>
+              </div>
+            </fieldset>
+
+            <div class="home-form-field home-form-full">
+              <label for="homeSummary">Summary *</label>
+              <textarea id="homeSummary" name="summary" rows="6" required placeholder="Briefly explain what has happened, any key dates, any letters, notices or applications involved, and what outcome or advice you are seeking. If relevant, please also note any deadline."></textarea>
+            </div>
+
+            <fieldset class="home-form-full">
+              <legend>Disclaimer *</legend>
+              <label class="home-disclaimer">
+                <input type="checkbox" name="disclaimer" required />
+                <span>I confirm that I have permission to provide the information in this form, and that it is accurate to the best of my knowledge. I consent to being contacted about this enquiry, and confirm I have read and agree to the <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms.html" target="_blank" rel="noopener">Terms and Conditions</a>.</span>
+              </label>
+            </fieldset>
+          </div>
+
+          <div class="home-submit">
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAB3s_IjPv_oD7qbV" data-size="flexible"></div>
+            <button type="submit" class="button">Submit Enquiry</button>
+          </div>
+        </form>
+
+        <p class="muted home-help">If you are having trouble, please use the <a href="/enquiries.html" target="_blank" rel="noopener">Alternative Enquiries</a> form.</p>
       </div>
     </div>
   </section>
@@ -204,7 +432,7 @@
 
       <details>
         <summary>What is an LPA?</summary>
-        <p style="margin-left:1rem;"><span class="muted">LPA stands for Local Planning Authority. This is usually your local council, responsible for deciding planning applications and investigating breaches. LPA Planner reflects over a decade of experience working inside LPAs, and now offers that insight and independent advice to help homeowners, agents, and businesses navigate the system with clarity.</span></p>
+        <p style="margin-left:1rem;"><span class="muted">LPA stands for Local Planning Authority. This is usually your local council, responsible for deciding planning applications and investigating breaches. LPA Planner reflects 14 years of experience working inside LPAs, and now offers that insight and independent advice to help homeowners, agents, and businesses navigate the system with clarity.</span></p>
       </details>
 
       <details>
@@ -233,6 +461,8 @@
       </details>
     </div>
   </section>
+
+  </main>
 
   <!-- Footer -->
   <footer class="footer">
